@@ -1,195 +1,64 @@
 # Online Exam Management System
 
-A C++ console-based application for managing online exams, teachers, students, and grades. This system allows teachers to create and manage exams with multiple-choice questions, while students can take quizzes, modify answers, and view their grades.
+A C++ console application for running multiple-choice exams: teachers create the question bank and assemble exams, students take them, and grades are scored and reported automatically. No database, no dependencies, one source file.
 
-## Features
+![Online exam system demo](docs/demo/online-exam-demo.gif)
 
-### Teacher Features
-- **User Registration**: Create teacher accounts with name, ID, password, and course ID
-- **Create Questions**: Add multiple-choice questions (4 options each) to the question bank
-- **Edit Questions**: Modify existing questions and their answers
-- **Create Exams**: Compose exams by selecting questions from the question bank
-- **View Grades**: Monitor individual student performance across all quizzes
-- **Grade Analysis**: View comprehensive statistics including:
-  - Minimum and maximum grades
-  - Average grades per student and overall
-  - Student performance evaluation (very smart, smart, average, below average)
+[Watch the full demo (41s)](docs/demo/online-exam-demo.mp4) · [Session transcript](docs/demo/session.txt)
 
-### Student Features
-- **User Registration**: Create student accounts with name, ID, password, and email
-- **Take Quizzes**: Attempt exams with multiple-choice questions
-- **Modify Answers**: Change answers before final submission
-- **Submit Answers**: Submit completed quizzes for automatic grading
-- **View Grades**: Check individual quiz scores and all grades
+## What it does
 
-### System Features
-- **Role-Based Access**: Separate authentication and menus for teachers and students
-- **Automatic Scoring**: Instant feedback after quiz submission
-- **Pre-loaded Data**: 10 sample student accounts for testing
-- **Session Management**: Login/logout functionality with protected menu access
+**Teacher side.** Sign up with a name, ID, password and course ID, then log in to a menu that lets you:
 
-## System Requirements
+- write multiple-choice questions (question text, correct answer, four choices) and keep adding to the bank in one pass
+- create an exam by picking how many questions to include and which question indices to use
+- view every student's grades for the quizzes they have taken
+- view the previous semester's grade table with the lowest grade, the highest grade, each student's average and the class average, plus a performance label per student
+- edit your own details and edit any question already in the bank
 
-- C++ compiler (g++, clang, or MSVC)
-- Standard C++ libraries (iostream, string, iomanip, cstdlib, ctime)
-- Windows, Linux, or macOS
+**Student side.** Sign up with a name, ID, password and email, then log in to a menu that lets you:
 
-## Compilation & Execution
+- pick a quiz and answer its questions (A/B/C/D)
+- change answers before submitting
+- submit for instant automatic scoring
+- view your grade for the quiz you just took, and the full grade list
 
-### Compile the Program
+**Access control.** Teacher-only actions are refused when a student is logged in and the other way round, and the menus are separate. Logging out returns to the main menu.
+
+## Build and run
+
 ```bash
-g++ -o exam_system main.cpp
+g++ -std=c++17 -O2 -o online_exam_system online_exam_system.cpp
+./online_exam_system
 ```
 
-### Run the Program
-```bash
-./exam_system
+Built and run here with g++ 11.4 on Ubuntu 22.04 (`-std=c++17 -O2`). It needs nothing beyond the standard library (`iostream`, `iomanip`, `string`, `cstdlib`, `ctime`).
+
+## Demo
+
+The GIF above is the real program: teacher signup, student signup, teacher login, two questions created, an exam assembled from them, grades viewed, logout, student login, quiz taken, submitted and graded. The full recording and the verbatim terminal transcript are in [`docs/demo/`](docs/demo/).
+
+| | |
+|---|---|
+| ![Teacher menu](docs/demo/01-teacher-menu.png) **Teacher menu after login** | ![Creating questions](docs/demo/02-create-questions.png) **Writing questions into the bank** |
+| ![Student menu](docs/demo/03-student-menu.png) **Student menu after login** | |
+
+## Structure
+
+```
+online_exam_system.cpp   the whole program: models, menus, auth, exam logic, reporting
+docs/demo/               demo video, GIF, stills and the recorded session
 ```
 
-## Usage Guide
+Limits are compile-time constants: up to 100 teachers, 100 students, 100 questions in the bank and 50 questions per exam.
 
-### Initial Menu
-```
-1. Teacher Signup
-2. Student Signup
-3. Login
-```
+## Known limitations
 
-### Teacher Workflow
-1. **Signup** → Enter name, ID, password, course ID
-2. **Login** → Use your ID and password
-3. **Create Questions** → Add exam questions with 4 multiple-choice options
-4. **Create Exam** → Select questions to form an exam
-5. **View Grades** → Monitor student performance
-6. **View Analytics** → See min/max/average grades and evaluations
+- Everything lives in memory, so accounts, questions and grades are gone when the process exits. There is no file or database persistence.
+- Passwords are stored and compared as plain text. That is fine for a course exercise and wrong for anything real; the next step would be a salted hash.
+- The "last semester" report reads a hardcoded 10x8 grade table rather than a stored record.
+- One exam at a time: the quiz a student takes is the most recently assembled exam.
 
-### Student Workflow
-1. **Signup** → Enter name, ID, password, email
-2. **Login** → Use your ID and password
-3. **Select Quiz** → Choose from available exams
-4. **Answer Questions** → Select A, B, C, or D for each question
-5. **Modify Answers** → Change answers before submission
-6. **Submit** → Finalize answers and receive score
-7. **View Grades** → Check individual or all quiz scores
+## Author
 
-## Data Structures
-
-### Teacher
-```cpp
-struct Teacher {
-    string name;
-    string ID;
-    string password;
-    string courseID;
-};
-```
-
-### Student
-```cpp
-struct Student {
-    string name;
-    string ID;
-    string password;
-    string email;
-    int grades[MAX_EXAM_QUESTIONS];      // Scores for each quiz
-    string answers[MAX_EXAM_QUESTIONS];  // Student's submitted answers
-};
-```
-
-### Question
-```cpp
-struct Question {
-    string question;
-    string answer;           // Correct answer (A, B, C, or D)
-    string choices[4];       // Four multiple-choice options
-};
-```
-
-### Exam
-```cpp
-struct Exam {
-    Question questions[MAX_EXAM_QUESTIONS];
-    int questionCount;
-};
-```
-
-## Constants & Limits
-
-| Constant | Value | Description |
-|----------|-------|-------------|
-| MAX_TEACHERS | 100 | Maximum number of teacher accounts |
-| MAX_STUDENTS | 100 | Maximum number of student accounts |
-| MAX_QUESTIONS | 100 | Maximum questions in question bank |
-| MAX_EXAM_QUESTIONS | 50 | Maximum questions per exam |
-| saved_students | 10 | Pre-loaded student count |
-| saved_marks_for_students | 8 | Quiz history per student |
-
-## Pre-loaded Student Accounts
-
-The system includes 10 sample student accounts for testing:
-1. ahmed omar
-2. abdelrhman
-3. Karim abed
-4. yahia omar
-5. omar ahmed
-6. abdelaziz
-7. ahmed karm
-8. yazid amer
-9. abdelkader
-10. tarek omar
-
-## Known Limitations
-
-- **In-Memory Storage**: All data is lost when the program closes. No file persistence
-- **Single Exam Instance**: All students take the same exam; no multiple concurrent exams
-- **Recursive Menus**: Menu functions use recursion, which could cause stack overflow with excessive use
-- **No Data Validation**: Limited input validation for ID and password formats
-- **Hardcoded Data**: Student names and test data are hardcoded in the source
-
-## Future Improvements
-
-- [ ] Add file I/O for data persistence (save/load from database or files)
-- [ ] Support multiple concurrent exams for different courses
-- [ ] Implement data validation and input sanitization
-- [ ] Add result reporting and analytics dashboard
-- [ ] Create separate exam instances per student
-- [ ] Use iterative menus instead of recursion
-- [ ] Add time limits for quizzes
-- [ ] Implement password hashing for security
-- [ ] Add admin functionality for system management
-- [ ] Create GUI interface instead of console
-
-## Example Usage Scenario
-
-1. **Teacher creates exam**:
-   - Run program → Option 1 (Teacher Signup) → Enter details
-   - Login → Option 3 (Login) → Enter credentials
-   - Option 2 (Create Questions) → Add 5 questions
-   - Option 3 (Create Exam) → Select 5 questions for exam
-
-2. **Student takes exam**:
-   - Run program → Option 2 (Student Signup) → Enter details
-   - Login → Option 3 (Login) → Enter credentials
-   - Option 1 (Select Quiz) → Answer all questions
-   - Option 3 (Submit Answers) → See score
-
-3. **Teacher views results**:
-   - Login → Option 4 (View Student Grades) → See all scores
-   - Option 6 (View Analysis) → See statistics and evaluations
-
-## Author Notes
-
-This project demonstrates fundamental C++ programming concepts including:
-- Struct definitions for data modeling
-- Array operations and multi-dimensional arrays
-- String handling and input/output
-- Control flow and menu systems
-- User authentication and role-based access control
-
-## License
-
-Educational project - No specific license
-
-## Support
-
-For issues or questions, review the code comments and documentation above.
+Yahia Ahmed Kamal (24P0037).
