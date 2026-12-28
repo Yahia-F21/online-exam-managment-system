@@ -1,0 +1,138 @@
+1. Teacher Signup
+2. Student Signup
+3. Login
+Enter your choice: 1
+Enter name: Dr. Hassan
+Enter ID: T101
+Enter password: teach123
+Enter course ID: CSE361
+Account created successfully
+
+1. Teacher Signup
+2. Student Signup
+3. Login
+Enter your choice: 2
+Enter name: Yahia Kamal
+Enter ID: S2024001
+Enter password: pass123
+Enter email: yahia@example.com
+Student account created successfully
+
+1. Teacher Signup
+2. Student Signup
+3. Login
+Enter your choice: 3
+1. Teacher Login
+2. Student Login
+Enter your choice: 1
+Enter ID: T101
+Enter password: teach123
+Login successful! Welcome Dr. Hassan
+1. Edit Information
+2. Create Questions
+3. Create Exam
+4. View Student Grades
+5. Edit Questions
+6. View All Students grades from last semester
+7. Logout
+Enter your choice: 2
+Enter question: What does UDP guarantee about delivery?
+Enter answer: 2
+Enter choice no.1: Best effort delivery
+Enter choice no.2: Ordered delivery
+Enter choice no.3: No delivery guarantee
+Enter choice no.4: Guaranteed delivery
+Question created successfully!
+Do you want to create another question? (y/n): y
+Enter question: Which layer does UDP operate at?
+Enter answer: 3
+Enter choice no.1: Application layer
+Enter choice no.2: Transport layer
+Enter choice no.3: Network layer
+Enter choice no.4: Data link layer
+Question created successfully!
+Do you want to create another question? (y/n): n
+1. Edit Information
+2. Create Questions
+3. Create Exam
+4. View Student Grades
+5. Edit Questions
+6. View All Students grades from last semester
+7. Logout
+Enter your choice: 3
+Enter number of questions for the exam: 2
+Enter question index (0 to 1): 0
+Enter question index (0 to 1): 1
+Exam created successfully!
+1. Edit Information
+2. Create Questions
+3. Create Exam
+4. View Student Grades
+5. Edit Questions
+6. View All Students grades from last semester
+7. Logout
+Enter your choice: 4
+Student Grades:
+Student: Yahia Kamal
+
+1. Edit Information
+2. Create Questions
+3. Create Exam
+4. View Student Grades
+5. Edit Questions
+6. View All Students grades from last semester
+7. Logout
+Enter your choice: 7
+Logged out successfully!
+1. Teacher Signup
+2. Student Signup
+3. Login
+Enter your choice: 3
+1. Teacher Login
+2. Student Login
+Enter your choice: 2
+Enter ID: S2024001
+Enter password: pass123
+Login successful! Welcome Yahia Kamal
+1. Select Quiz
+2. Modify Answers
+3. Submit Answers
+4. View Grade
+5. View All Grades
+6. Logout
+Enter your choice: 1
+Available quizzes:
+1. Question: What does UDP guaran...
+2. Question: Which layer does UDP...
+Select the quiz you want to attempt (1 to 2): 1
+You have selected Quiz 1. Answer the following questions:
+Q1: What does UDP guarantee about delivery?
+A. Best effort delivery
+B. Ordered delivery
+C. No delivery guarantee
+D. Guaranteed delivery
+Enter your answer (A, B, C, D): 3
+Q2: Which layer does UDP operate at?
+A. Application layer
+B. Transport layer
+C. Network layer
+D. Data link layer
+Enter your answer (A, B, C, D): 4
+Quiz completed successfully!
+1. Select Quiz
+2. Modify Answers
+3. Submit Answers
+4. View Grade
+5. View All Grades
+6. Logout
+Enter your choice: 6
+Logged out successfully!
+1. Teacher Signup
+2. Student Signup
+3. Login
+Enter your choice: 4
+Invalid choice
+1. Teacher Signup
+2. Student Signup
+3. Login
+Enter your choice: 
